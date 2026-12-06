@@ -1,22 +1,30 @@
-# Sistema de Gestión de Tareas (Desafío 02 - Lenguaje C)
+[README.md](https://github.com/user-attachments/files/35940531/README.md)
+# Sistema de Gestión de Tareas - Desafío 03 (Lenguaje C)
 
-Aplicación de consola desarrollada en lenguaje C bajo el paradigma de programación estructurada y diseño modular. Permite administrar un listado de tareas aplicando validaciones de integridad de datos.
+Aplicación de consola desarrollada en **lenguaje C** que evoluciona el sistema modular anterior incorporando gestión dinámica de memoria mediante **punteros**, baja de registros, **ordenamiento por burbuja** y algoritmos de **búsqueda secuencial y binaria** con medición de rendimiento en tiempo real.
 
-## Estructura del Proyecto
-- `main.c`: Código fuente completo organizado en secciones modulares:
-  - **Módulo de Validaciones:** Funciones independientes para comprobar nombre no vacío, unicidad de nombre (sin distinguir mayúsculas/minúsculas) y días de vencimiento mayores a cero.
-  - **Módulo de Gestión de Tareas:** Operaciones principales (`agregar_tarea`, `actualizar_tarea` y `mostrar_tareas`) desacopladas de la entrada/salida del menú.
-  - **Módulo de Interfaz de Consola:** Lectura segura de datos (`leer_cadena`, `leer_entero`) y menú interactivo en `main`.
-- `docs/pseudocodigo.md`: Algoritmo general actualizado del sistema.
-- `docs/justificacion.md`: Justificación de las decisiones de diseño modular.
+## Características Principales
+1. **Gestión Dinámica con Punteros (`GestorTareas`):** Uso de `malloc`, `realloc` y `free` junto con aritmética de punteros (`*(g->datos + i)`) e intercambio directo de estructuras (`intercambiar_tareas(Tarea *a, Tarea *b)`).
+2. **Operaciones CRUD Completas:**
+   - **Agregar tarea:** Valida nombre no vacío, unicidad (ignorando mayúsculas/minúsculas) y días > 0.
+   - **Actualizar tarea:** Modificación parcial o total conservando validaciones.
+   - **Eliminar tarea:** Baja con confirmación (`S/N`) y compactación de memoria mediante desplazamiento por punteros.
+   - **Mostrar tareas:** Panel estadístico (Pendientes, Completadas, Urgentes) y tabla formateada.
+3. **Ordenamiento por Burbuja (Bubble Sort):**
+   - Por **días de vencimiento** (priorización de tareas urgentes) con corte anticipado `O(n)` en el mejor caso.
+   - Alfabético por **nombre** (precondición para búsqueda binaria).
+4. **Algoritmos de Búsqueda con Métricas:**
+   - **Búsqueda Secuencial (`O(n)`):** Recorrido lineal con conteo de comparaciones.
+   - **Búsqueda Binaria (`O(log n)`):** Ordena alfabéticamente y divide el espacio de búsqueda a la mitad en cada paso.
+5. **Carga de Datos de Prueba:** Opción rápida en el menú para poblar 6 tareas de ejemplo y evaluar los algoritmos.
 
 ## Compilación y Ejecución
-### Desde Dev-C++ (Windows)
-1. Abrir el archivo `main.c` en Dev-C++.
+### En Dev-C++ (Windows)
+1. Abrir `main_desafio_03_mejorado.c` (o `main.c`).
 2. Presionar **F11** (Compilar y Ejecutar).
 
-### Desde Terminal (GCC)
+### En Terminal (GCC)
 ```bash
-gcc -Wall -Wextra main.c -o sistema_tareas
-./sistema_tareas
+gcc -Wall -Wextra main_desafio_03_mejorado.c -o sistema_tareas_v3
+./sistema_tareas_v3
 ```
